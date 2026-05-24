@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CSV Dashboard Studio</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">CSV Dashboard Studio</p>
+          <h1>Analyze any CSV into a smart dashboard.</h1>
+        </div>
+        <div class="actions">
+          <button class="ghost-button" id="loadSample" type="button">Load sample</button>
+          <label class="primary-button" for="csvFile">Upload CSV</label>
+          <input id="csvFile" type="file" accept=".csv,text/csv">
+        </div>
+      </section>
+
+      <section class="dropzone" id="dropzone">
+        <div class="drop-copy">
+          <span class="file-mark">CSV</span>
+          <div>
+            <h2 id="fileTitle">Drop a file or choose one</h2>
+            <p id="fileMeta">Headers, first-row signals, sampled rows, formulas, and charts are generated locally.</p>
+          </div>
+        </div>
+        <div class="status-pill" id="statusPill">Waiting</div>
+      </section>
+
+      <section class="metrics-grid" id="metricsGrid" aria-live="polite"></section>
+
+      <section class="workspace">
+        <aside class="inspector">
+          <div class="panel-heading">
+            <h2>Detected Columns</h2>
+            <span id="columnCount">0</span>
+          </div>
+          <div class="column-list" id="columnList"></div>
+        </aside>
+
+        <section class="dashboard">
+          <div class="panel-heading dashboard-heading">
+            <div>
+              <h2>Auto Dashboard</h2>
+              <p id="chartCount">No charts yet</p>
+            </div>
+            <div class="segmented">
+              <button class="segment active" type="button" data-mode="best">Best</button>
+              <button class="segment" type="button" data-mode="all">All</button>
+            </div>
+          </div>
+          <div class="charts-grid" id="chartsGrid"></div>
+        </section>
+      </section>
+
+      <section class="details-grid">
+        <article class="formula-panel">
+          <div class="panel-heading">
+            <h2>Formulas</h2>
+            <span id="formulaCount">0</span>
+          </div>
+          <div id="formulaList" class="formula-list"></div>
+        </article>
+        <article class="preview-panel">
+          <div class="panel-heading">
+            <h2>Data Preview</h2>
+            <span id="rowCount">0 rows</span>
+          </div>
+          <div class="table-wrap">
+            <table id="previewTable"></table>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
